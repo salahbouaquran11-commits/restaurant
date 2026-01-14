@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant La Brasa Daurada</title>
+
+  <!-- Favicon (exemple) -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #8b1e1e;
+      --secondary: #f5f1ec;
+      --dark: #1f1f1f;
+      --gray: #777;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: url('https://images.unsplash.com/photo-1552566626-52f8b828add9') center/cover no-repeat;
+      height: 100vh;
+      color: white;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+
+    nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+    }
+
+    nav h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #f0c27b;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      height: calc(100vh - 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      padding: 14px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #a52a2a;
+    }
+
+    section {
+      padding: 80px 60px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+    }
+
+    .section-title p {
+      color: var(--gray);
+      margin-top: 10px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .menu {
+      background: var(--secondary);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .menu-card div {
+      padding: 20px;
+    }
+
+    .menu-card h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 15px;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .reservation {
+      background: var(--dark);
+      color: white;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    input, select, textarea {
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    footer {
+      background: #111;
+      color: #bbb;
+      padding: 40px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    footer h3 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    footer a {
+      color: #bbb;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      padding: 15px;
+      background: #000;
+      color: #777;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header id="inici">
+  <nav>
+    <h1>La Brasa Daurada</h1>
+    <ul>
+      <li><a href="#inici">Inici</a></li>
+      <li><a href="#nosaltres">Nosaltres</a></li>
+      <li><a href="#menu">Carta</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#reserves">Reserves</a></li>
+      <li><a href="#contacte">Contacte</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h2>Cuina mediterrània amb ànima</h2>
+    <p>Un restaurant elegant on la tradició i la innovació es troben per oferir-te una experiència gastronòmica única.</p>
+    <a href="#reserves" class="btn">Reserva ara</a>
+  </div>
+</header>
+
+<section id="nosaltres">
+  <div class="section-title">
+    <h2>Sobre nosaltres</h2>
+    <p>Passió, qualitat i producte local</p>
+  </div>
+
+  <div class="about">
+    <div>
+      <p>La Brasa Daurada neix amb l’objectiu d’oferir una cuina mediterrània moderna basada en productes frescos i de proximitat. El nostre equip de cuina treballa amb receptes tradicionals reinterpretades amb un toc contemporani.</p>
+      <p>Disposem d’un espai elegant i acollidor, ideal tant per a sopars romàntics com per a celebracions especials i dinars d’empresa.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1" alt="Interior del restaurant">
+  </div>
+</section>
+
+<section id="menu" class="menu">
+  <div class="section-title">
+    <h2>La nostra carta</h2>
+    <p>Plats elaborats amb ingredients de primera qualitat</p>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1604908177225-1c1b03e1f2de" alt="Entrant">
+      <div>
+        <h3>Tàrtar de salmó</h3>
+        <p>Salmó fresc amb alvocat, llima i oli d’oliva verge extra.</p>
+        <div class="price">14,50 €</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947" alt="Plat principal">
+      <div>
+        <h3>Entrecot a la brasa</h3>
+        <p>Carn madurada amb verdures de temporada i sal Maldon.</p>
+        <div class="price">24,00 €</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1605478901707-9f3e3a8d5f5b" alt="Postres">
+      <div>
+        <h3>Coulant de xocolata</h3>
+        <p>Cor calent de xocolata amb gelat de vainilla.</p>
+        <div class="price">7,50 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="section-title">
+    <h2>Galeria</h2>
+    <p>Descobreix el nostre espai i els nostres plats</p>
+  </div>
+
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de" alt="Restaurant">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Plat">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0" alt="Sala">
+    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2" alt="Menjar">
+  </div>
+</section>
+
+<section id="reserves" class="reservation">
+  <div class="section-title">
+    <h2>Reserva taula</h2>
+    <p>Omple el formulari i ens posarem en contacte amb tu</p>
+  </div>
+
+  <form action="mailto:sbouaquran11@gmail.com" method="POST" enctype="text/plain">
+    <input type="text" name="Nom" placeholder="Nom i cognoms" required>
+    <input type="email" name="Email" placeholder="Correu electrònic" required>
+    <input type="tel" name="Telèfon" placeholder="Telèfon de contacte" required>
+    <input type="date" name="Data" required>
+    <input type="time" name="Hora" required>
+    <select name="Persones" required>
+      <option value="">Número de persones</option>
+      <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+    </select>
+    <textarea name="Comentaris" rows="4" placeholder="Comentaris addicionals"></textarea>
+    <button class="btn" type="submit">Enviar reserva</button>
+  </form>
+</section>
+
+<footer id="contacte">
+  <div>
+    <h3>La Brasa Daurada</h3>
+    <p>Carrer Major, 123<br>Barcelona</p>
+    <p>Tel: 93 000 00 00</p>
+    <p>Email: info@labrasadaurada.com</p>
+  </div>
+
+  <div>
+    <h3>Horari</h3>
+    <p>Dilluns a Divendres: 13:00 - 16:00 / 20:00 - 23:00</p>
+    <p>Cap de setmana: 13:00 - 23:30</p>
+  </div>
+
+  <div>
+    <h3>Enllaços</h3>
+    <a href="#">Avís legal</a>
+    <a href="#">Política de privacitat</a>
+    <a href="#">Cookies</a>
+  </div>
+</footer>
+
+<div class="copyright">
+  © 2026 La Brasa Daurada · Web exemple professional
+</div>
+
+</body>
+</html>
